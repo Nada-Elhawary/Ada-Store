@@ -1,0 +1,60 @@
+<div class="products-grid-container">
+    @if(isLoading) {
+        <div class="loading-overlay">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p>Curating the best products for you...</p>
+        </div>
+    } @else {
+        <div class="row g-4">
+            @if(paginatedProducts.length > 0) {
+                @for(prd of paginatedProducts; track prd.id) {
+                    <div class="col-12 col-md-6 col-lg-4 col-xl-3 slide-up">
+                        <app-product-card [prd]="prd"></app-product-card>
+                    </div>
+                }
+
+                @if(totalPages > 1) {
+                    <div class="col-12 mt-5 d-flex justify-content-center">
+                        <nav aria-label="Product pagination">
+                            <ul class="pagination pagination-lg shadow-sm rounded-pill overflow-hidden bg-white">
+                                <li class="page-item" [class.disabled]="currentPage === 1">
+                                    <button class="page-link border-0 text-dark px-4" (click)="prevPage()" [disabled]="currentPage === 1">
+                                        <i class="bi bi-chevron-left me-1"></i> Prev
+                                    </button>
+                                </li>
+                                
+                                @for(page of getPagesArray(); track page) {
+                                    <li class="page-item" [class.active]="currentPage === page">
+                                        <button class="page-link border-0 px-4" 
+                                                [class.bg-primary]="currentPage === page"
+                                                [class.text-white]="currentPage === page"
+                                                [class.text-dark]="currentPage !== page"
+                                                (click)="goToPage(page)">
+                                            {{ page }}
+                                        </button>
+                                    </li>
+                                }
+                                
+                                <li class="page-item" [class.disabled]="currentPage === totalPages">
+                                    <button class="page-link border-0 text-dark px-4" (click)="nextPage()" [disabled]="currentPage === totalPages">
+                                        Next <i class="bi bi-chevron-right ms-1"></i>
+                                    </button>
+                                </li>
+                            </ul>
+                        </nav>
+                    </div>
+                }
+            } @else {
+                <div class="col-12">
+                    <div class="no-results shadow-sm">
+                        <i class="bi bi-search fs-1 mb-3 text-muted"></i>
+                        <h3>No Products Found</h3>
+                        <p class="text-secondary">Try adjusting your search or category filter to find what you're looking for.</p>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

@@ -1,0 +1,156 @@
+<div class="contact-page">
+  <div class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">Get in Touch</h1>
+      <p class="hero-subtitle">We'd love to hear from you. Send us a message and we'll respond as soon as possible.</p>
+    </div>
+  </div>
+
+  <div class="contact-content">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-form-section shadow-lg border rounded-4 bg-white">
+          <div class="form-header mb-4">
+            <h2 class="fw-bold">Send us a Message</h2>
+            <p class="text-muted">Fill out the form below and we'll get back to you within 24 hours.</p>
+          </div>
+
+          <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase">First Name</label>
+                <div class="input-with-icon">
+                  <i class="bi bi-person icon"></i>
+                  <input type="text" formControlName="firstName" class="form-control contact-input" placeholder="John">
+                </div>
+                @if (contactForm.get('firstName')?.invalid && contactForm.get('firstName')?.touched) {
+                  <div class="text-danger small mt-1">First name is required</div>
+                }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase">Last Name</label>
+                <div class="input-with-icon">
+                  <i class="bi bi-person icon"></i>
+                  <input type="text" formControlName="lastName" class="form-control contact-input" placeholder="Doe">
+                </div>
+                @if (contactForm.get('lastName')?.invalid && contactForm.get('lastName')?.touched) {
+                  <div class="text-danger small mt-1">Last name is required</div>
+                }
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-uppercase">Email Address</label>
+              <div class="input-with-icon">
+                <i class="bi bi-envelope icon"></i>
+                <input type="email" formControlName="email" class="form-control contact-input" placeholder="john@example.com">
+              </div>
+              @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
+                <div class="text-danger small mt-1">Valid email is required</div>
+              }
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label small fw-bold text-uppercase">Phone Number (Optional)</label>
+              <div class="input-with-icon">
+                <i class="bi bi-telephone icon"></i>
+                <input type="tel" formControlName="phone" class="form-control contact-input" placeholder="+1 (555) 000-0000">
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label small fw-bold text-uppercase">Message</label>
+              <div class="input-with-icon textarea-icon">
+                <i class="bi bi-chat-text icon" style="top: 1.25rem;"></i>
+                <textarea formControlName="message" class="form-control contact-textarea" rows="5" placeholder="Tell us how we can help you..."></textarea>
+              </div>
+              @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
+                <div class="text-danger small mt-1">Message must be at least 10 characters long</div>
+              }
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm" [disabled]="contactForm.invalid || isSubmitting">
+              @if (isSubmitting) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Sending...
+              } @else {
+                <span>Send Message</span>
+                <i class="bi bi-send ms-2"></i>
+              }
+            </button>
+          </form>
+        </div>
+
+        <div class="contact-info-section">
+          <div class="contact-info-card shadow-lg border rounded-4 bg-white mb-4">
+            <h3 class="fw-bold mb-2">Contact Information</h3>
+            <p class="text-muted mb-4">Reach out to us through any of these channels</p>
+
+            <div class="contact-methods d-flex flex-column gap-4">
+              <div class="d-flex gap-3 align-items-start">
+                <div class="method-icon rounded-circle bg-light d-flex align-items-center justify-content-center text-primary" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                  <i class="bi bi-geo-alt-fill"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold mb-1">Address</h5>
+                  <p class="text-muted mb-0">123 Commerce Street<br>Business District<br>City, State 12345</p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-start">
+                <div class="method-icon rounded-circle bg-light d-flex align-items-center justify-content-center text-primary" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                  <i class="bi bi-telephone-fill"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold mb-1">Phone</h5>
+                  <p class="text-muted mb-0">+1 (555) 123-4567</p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-start">
+                <div class="method-icon rounded-circle bg-light d-flex align-items-center justify-content-center text-primary" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                  <i class="bi bi-envelope-fill"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold mb-1">Email</h5>
+                  <p class="text-muted mb-0">support@adastore.com</p>
+                </div>
+              </div>
+
+              <div class="d-flex gap-3 align-items-start">
+                <div class="method-icon rounded-circle bg-light d-flex align-items-center justify-content-center text-primary" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                  <i class="bi bi-clock-fill"></i>
+                </div>
+                <div>
+                  <h5 class="fw-bold mb-1">Business Hours</h5>
+                  <p class="text-muted mb-0">Mon - Fri: 9:00 AM - 6:00 PM<br>Sat: 10:00 AM - 4:00 PM<br>Sun: Closed</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="social-links-card shadow-sm border rounded-4 bg-light p-4 text-center">
+            <h4 class="fw-bold mb-2">Follow Us</h4>
+            <p class="text-muted mb-4 small">Stay connected and get the latest updates</p>
+
+            <div class="d-flex justify-content-center gap-3">
+              <a href="#" class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                <i class="bi bi-facebook fs-5"></i>
+              </a>
+              <a href="#" class="btn btn-info text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                <i class="bi bi-twitter-x fs-5"></i>
+              </a>
+              <a href="#" class="btn btn-danger rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                <i class="bi bi-instagram fs-5"></i>
+              </a>
+              <a href="#" class="btn btn-primary rounded-circle d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                <i class="bi bi-linkedin fs-5"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,100 @@
+<div class="auth-wrapper py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8 col-lg-6">
+        <div class="auth-card glass-morphism p-5 shadow-lg">
+          <div class="auth-header text-center mb-5">
+            <h2 class="fw-bold">Join the Community</h2>
+            <p class="text-secondary">Create an account to start shopping and tracking your orders.</p>
+          </div>
+
+          <form [formGroup]="registerForm" (ngSubmit)="register()" class="auth-form">
+            <div class="row g-4 mb-4">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase">Full Name</label>
+                <div class="input-with-icon">
+                  <i class="bi bi-person icon"></i>
+                  <input type="text" formControlName="fullName" class="form-control auth-input" placeholder="John Doe">
+                </div>
+                @if (hasError('fullName', 'required')) { <div class="error-text mt-1">Name is required</div> }
+                @if (hasError('fullName', 'minlength')) { <div class="error-text mt-1">At least 5 characters</div> }
+              </div>
+              
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase">Email</label>
+                <div class="input-with-icon">
+                  <i class="bi bi-envelope icon"></i>
+                  <input type="email" formControlName="email" class="form-control auth-input" placeholder="john@example.com">
+                </div>
+                @if (hasError('email', 'required')) { <div class="error-text mt-1">Email is required</div> }
+                @if (hasError('email', 'email')) { <div class="error-text mt-1">Invalid email format</div> }
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <label class="form-label small fw-bold text-uppercase mb-0">Mobile Numbers</label>
+                <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" (click)="addMobile()">
+                  <i class="bi bi-plus me-1"></i> Add Mobile
+                </button>
+              </div>
+              
+              <div formArrayName="mobiles">
+                @for (m of mobiles.controls; track m; let i = $index) {
+                  <div class="input-group mb-2">
+                    <span class="input-group-text bg-white border-end-0 rounded-start-3"><i class="bi bi-phone"></i></span>
+                    <input [formControlName]="i" type="text" class="form-control border-start-0" placeholder="01XXXXXXXXX">
+                    <button *ngIf="mobiles.length > 1" class="btn btn-outline-danger rounded-end-3" type="button" (click)="removeMobile(i)">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                  @if (mobileHasError(i)) {
+                    <div class="error-text mb-2">Invalid mobile (e.g., 01012345678)</div>
+                  }
+                }
+              </div>
+            </div>
+
+            <div class="row g-4 mb-4">
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase">Password</label>
+                <div class="input-with-icon">
+                  <i class="bi bi-lock icon"></i>
+                  <input type="password" formControlName="password" class="form-control auth-input" placeholder="••••••••">
+                </div>
+                @if (hasError('password', 'required')) { <div class="error-text mt-1">Password is required</div> }
+                @if (hasError('password', 'pattern')) { <div class="error-text mt-1">Min 8 chars, letters & numbers</div> }
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label small fw-bold text-uppercase">Confirm Password</label>
+                <div class="input-with-icon">
+                  <i class="bi bi-shield-check icon"></i>
+                  <input type="password" formControlName="confirmPassword" class="form-control auth-input" placeholder="••••••••">
+                </div>
+                @if (registerForm.hasError('mismatch') && registerForm.get('confirmPassword')?.touched) {
+                  <div class="error-text mt-1">Passwords do not match</div>
+                }
+              </div>
+            </div>
+
+            @if (errorMsg) {
+              <div class="alert alert-danger py-2 mb-4">{{ errorMsg }}</div>
+            }
+
+            <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold mb-4 shadow-sm" [disabled]="registerForm.invalid || isLoading">
+              @if (isLoading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              Create Account
+            </button>
+
+            <div class="text-center">
+              <p class="text-secondary small">Already have an account? <a routerLink="/login" class="fw-bold text-primary text-decoration-none">Sign In</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

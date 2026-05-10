@@ -1,0 +1,108 @@
+.navbar {
+  background: var(--primary-gradient) !important;
+  backdrop-filter: blur(20px);
+  padding: 1rem 0;
+  transition: var(--transition);
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  background: white;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  font-size: 1.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.brand-text {
+  font-weight: 800;
+  letter-spacing: 2px;
+  font-size: 1.25rem;
+  color: white;
+}
+
+.nav-link {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem !important;
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: var(--transition);
+  transform: translateX(-50%);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 20px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: white !important;
+}
+
+.cart-icon {
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.cart-icon:hover {
+  transform: scale(1.1);
+}
+
+.badge {
+  font-size: 0.65rem;
+  padding: 0.35em 0.65em;
+}
+
+.dropdown-menu {
+  border-radius: var(--border-radius);
+}
+
+.dropdown-item {
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: var(--primary-color);
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: white;
+    padding: 2rem;
+    border-radius: var(--border-radius-large);
+    margin-top: 1rem;
+    box-shadow: var(--shadow-heavy);
+  }
+
+  .nav-link {
+    color: var(--text-primary) !important;
+    padding: 1rem 0 !important;
+  }
+
+  .nav-link::after {
+    display: none;
+  }
+
+  .text-white {
+    color: var(--text-primary) !important;
+  }
+}

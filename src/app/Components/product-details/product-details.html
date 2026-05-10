@@ -1,0 +1,60 @@
+<div class="container py-5 slide-up">
+    @if(isLoading) {
+        <div class="d-flex justify-content-center py-5">
+            <div class="spinner-border text-primary" role="status"></div>
+        </div>
+    } @else if(product) {
+        <div class="row g-5">
+            <!-- Product Gallery -->
+            <div class="col-lg-6">
+                <div class="product-gallery shadow-sm rounded-4 overflow-hidden bg-white p-4">
+                    <img [src]="product.image" [alt]="product.title" class="img-fluid main-product-image" />
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-6">
+                <div class="product-info-card">
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a routerLink="/products">Shop</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">{{ product.category | titlecase }}</li>
+                        </ol>
+                    </nav>
+
+                    <h1 class="product-title mb-3">{{ product.title }}</h1>
+                    
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <div class="stars">
+                            <i class="bi bi-star-fill text-warning" *ngFor="let s of [1,2,3,4,5]" [class.text-muted]="s > (product.rating?.rate || 0)"></i>
+                        </div>
+                        <span class="text-muted">({{ product.rating?.count }} reviews)</span>
+                        <span class="badge" [ngClass]="product.quantity > 0 ? 'bg-success-subtle text-success' : 'bg-danger-subtle text-danger'">
+                            {{ product.quantity > 0 ? 'In Stock' : 'Out of Stock' }}
+                        </span>
+                    </div>
+
+                    <div class="price-section mb-4">
+                        <h2 class="display-5 fw-bold text-primary">{{ product.price | currency }}</h2>
+                        <p class="text-muted">Free shipping on orders over $100</p>
+                    </div>
+
+                    <div class="description-section mb-5">
+                        <h5 class="fw-bold mb-3">Product Description</h5>
+                        <p class="text-secondary leading-relaxed">{{ product.description }}</p>
+                    </div>
+
+                    <div class="action-section d-flex gap-3">
+                        <button class="btn btn-primary btn-lg flex-grow-1 py-3 rounded-pill shadow-sm" (click)="buyProduct()" [disabled]="product.quantity === 0">
+                            <i class="bi bi-cart-plus me-2"></i>
+                            Add to Cart
+                        </button>
+                        <button class="btn btn-outline-secondary btn-lg py-3 px-4 rounded-pill">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+</div>

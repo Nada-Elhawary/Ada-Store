@@ -1,0 +1,36 @@
+<div class="shop-container slide-up">
+    <!-- Hero Section -->
+    <section class="hero-section text-center">
+        <div class="hero-content">
+            <h1 class="display-4 fw-bold">Elevate Your Lifestyle</h1>
+            <p class="lead text-muted">Discover our curated collection of premium products, from cutting-edge electronics to timeless fashion.</p>
+        </div>
+    </section>
+
+    <!-- Filters & Search Bar -->
+    <div class="search-filter-container sticky-top shadow-sm">
+        <div class="row align-items-center g-3">
+            <div class="col-md-6 col-lg-7">
+                <div class="search-wrapper">
+                    <i class="bi bi-search search-icon"></i>
+                    <input type="text" placeholder="Search for products, brands and more..." [(ngModel)]="searchText" class="form-control search-input" />
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-5">
+                <div class="d-flex gap-2">
+                    <select [(ngModel)]="selectedCategoryID" class="form-select category-select">
+                        <option value="0">All Categories</option>
+                        @for(cat of categoryList; track cat) {
+                            <option [value]="getCategoryID(cat)">{{ cat | titlecase }}</option>
+                        }
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="products-section">
+        <app-products-list [searchText]="searchText" [selectedCategoryID]="selectedCategoryID"></app-products-list>
+    </div>
+</div>

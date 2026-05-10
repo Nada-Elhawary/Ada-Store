@@ -1,0 +1,44 @@
+.products-grid-container {
+  min-height: 400px;
+  position: relative;
+  padding: 1rem 0;
+}
+
+.loading-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem;
+  gap: 1.5rem;
+}
+
+.loading-overlay p {
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 1.1rem;
+}
+
+.no-results {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: white;
+  border-radius: var(--border-radius-large);
+  border: 1px dashed #dee2e6;
+}
+
+.no-results h3 {
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.no-results p {
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+  border-width: 0.25em;
+}

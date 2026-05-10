@@ -1,0 +1,86 @@
+<div class="container py-5 slide-up">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <h1 class="display-5 fw-bold">Your Shopping Cart</h1>
+        <button class="btn btn-outline-danger rounded-pill px-4" (click)="clearCart()" *ngIf="cartItems().length > 0">
+            <i class="bi bi-trash3 me-2"></i>Clear Cart
+        </button>
+    </div>
+
+    @if(cartItems().length > 0) {
+        <div class="row g-5">
+            <div class="col-lg-8">
+                <div class="cart-items-list">
+                    @for(item of cartItems(); track item.product.id) {
+                        <div class="cart-item-card shadow-sm mb-3">
+                            <div class="row align-items-center g-0">
+                                <div class="col-3 col-md-2 p-3">
+                                    <div class="item-img-wrapper">
+                                        <img [src]="item.product.image" [alt]="item.product.title" class="img-fluid" />
+                                    </div>
+                                </div>
+                                <div class="col-9 col-md-5 p-3">
+                                    <h5 class="item-title mb-1">{{ item.product.title }}</h5>
+                                    <p class="text-muted small mb-0">{{ item.product.category | titlecase }}</p>
+                                </div>
+                                <div class="col-4 col-md-2 p-3">
+                                    <div class="quantity-controls">
+                                        <input type="number" [value]="item.quantity" #qty (change)="updateQuantity(item.product.id, qty.value)" class="form-control form-control-sm" min="1" />
+                                    </div>
+                                </div>
+                                <div class="col-4 col-md-2 p-3 text-center">
+                                    <span class="item-price fw-bold">{{ item.product.price * item.quantity | currency }}</span>
+                                </div>
+                                <div class="col-4 col-md-1 p-3 text-end">
+                                    <button class="btn btn-link text-danger p-0" (click)="removeItem(item.product.id)">
+                                        <i class="bi bi-x-circle fs-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="mt-4">
+                    <a routerLink="/products" class="btn btn-link text-decoration-none p-0 fw-bold">
+                        <i class="bi bi-arrow-left me-2"></i>Continue Shopping
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="order-summary-card shadow-sm p-4 rounded-4 bg-white border">
+                    <h4 class="fw-bold mb-4">Order Summary</h4>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Subtotal ({{ totalItems() }} items)</span>
+                        <span>{{ totalPrice() | currency }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Shipping</span>
+                        <span class="text-success">FREE</span>
+                    </div>
+                    <hr class="my-4">
+                    <div class="d-flex justify-content-between mb-4">
+                        <h5 class="fw-bold">Total</h5>
+                        <h5 class="fw-bold text-primary">{{ totalPrice() | currency }}</h5>
+                    </div>
+                    <button class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-sm" (click)="checkout()">
+                        Proceed to Checkout
+                    </button>
+                    <div class="text-center mt-3">
+                        <img src="https://img.icons8.com/color/48/000000/visa.png" width="30" class="me-2 opacity-50" />
+                        <img src="https://img.icons8.com/color/48/000000/mastercard.png" width="30" class="me-2 opacity-50" />
+                        <img src="https://img.icons8.com/color/48/000000/paypal.png" width="30" class="opacity-50" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    } @else {
+        <div class="empty-cart-state text-center py-5">
+            <div class="empty-icon-wrapper mb-4">
+                <i class="bi bi-cart-x display-1 text-muted"></i>
+            </div>
+            <h2 class="fw-bold">Your cart is empty</h2>
+            <p class="text-muted mb-4">Looks like you haven't added anything to your cart yet.</p>
+            <a routerLink="/products" class="btn btn-primary px-5 py-3 rounded-pill fw-bold">Start Shopping</a>
+        </div>
+    }
+</div>

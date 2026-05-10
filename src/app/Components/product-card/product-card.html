@@ -1,0 +1,33 @@
+<div class="product-card" [class.low-stock]="prd.quantity === 1" [class.out-of-stock]="prd.quantity === 0">
+    <div class="card-image-wrapper">
+        <img [src]="prd.image" [alt]="prd.title" class="product-image" />
+        <div class="card-badge" [ngClass]="getStockClass()">
+            {{ getStockMessage() }}
+        </div>
+        <div class="card-overlay">
+            <button class="btn btn-light btn-sm rounded-circle shadow-sm" [routerLink]="['/products', prd.id]" title="Quick View">
+                <i class="bi bi-eye"></i>
+            </button>
+        </div>
+    </div>
+    
+    <div class="card-content">
+        <div class="category-tag">{{ prd.category }}</div>
+        <h3 class="product-title" [title]="prd.title">{{ prd.title }}</h3>
+        
+        <div class="rating-container" *ngIf="prd.rating">
+            <div class="stars">
+                <i class="bi bi-star-fill text-warning" *ngFor="let s of [1,2,3,4,5]" [class.text-muted]="s > prd.rating.rate"></i>
+            </div>
+            <span class="review-count">({{ prd.rating.count }})</span>
+        </div>
+
+        <div class="price-row">
+            <span class="price">{{ prd.price | currency }}</span>
+            <button class="btn-buy" (click)="buyProduct(prd)" [disabled]="prd.quantity === 0" [title]="prd.quantity === 0 ? 'Out of Stock' : 'Add to Cart'">
+                <i class="bi bi-cart-plus"></i>
+                <span>{{ prd.quantity === 0 ? 'Sold Out' : 'Add' }}</span>
+            </button>
+        </div>
+    </div>
+</div>

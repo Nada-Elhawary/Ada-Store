@@ -1,0 +1,59 @@
+<div class="auth-wrapper py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-5">
+        <div class="auth-card glass-morphism p-5 shadow-lg">
+          <div class="auth-header text-center mb-5">
+            <div class="auth-logo mb-3 mx-auto">
+              <i class="bi bi-rocket-takeoff-fill"></i>
+            </div>
+            <h2 class="fw-bold">Welcome Back</h2>
+            <p class="text-secondary">Please enter your details to sign in</p>
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="auth-form">
+            <div class="mb-4">
+              <label class="form-label small fw-bold text-uppercase">Email Address</label>
+              <div class="input-with-icon">
+                <i class="bi bi-envelope icon"></i>
+                <input type="email" formControlName="email" class="form-control auth-input" placeholder="name@example.com">
+              </div>
+              @if (loginForm.get('email')?.invalid && loginForm.get('email')?.touched) {
+                <div class="error-text mt-1">Please enter a valid email</div>
+              }
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label small fw-bold text-uppercase">Password</label>
+              <div class="input-with-icon">
+                <i class="bi bi-lock icon"></i>
+                <input type="password" formControlName="password" class="form-control auth-input" placeholder="••••••••">
+              </div>
+              @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+                <div class="error-text mt-1">Password is required</div>
+              }
+            </div>
+
+            @if (errorMsg) {
+              <div class="alert alert-danger py-2 mb-4 d-flex align-items-center gap-2">
+                <i class="bi bi-exclamation-triangle"></i>
+                <span>{{ errorMsg }}</span>
+              </div>
+            }
+
+            <button type="submit" class="btn btn-primary w-100 py-3 rounded-pill fw-bold mb-4 shadow-sm" [disabled]="loginForm.invalid || isLoading">
+              @if (isLoading) {
+                <span class="spinner-border spinner-border-sm me-2"></span>
+              }
+              Sign In
+            </button>
+
+            <div class="text-center">
+              <p class="text-secondary small">Don't have an account? <a routerLink="/register" class="fw-bold text-primary text-decoration-none">Create account</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
