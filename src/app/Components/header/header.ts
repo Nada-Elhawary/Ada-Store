@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, OnInit, signal, HostBinding } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { ToastrService } from 'ngx-toastr';
@@ -10,7 +10,7 @@ import { CartService } from '../../services/cart-service';
   templateUrl: './header.html',
   styleUrl: './header.css',
 })
-export class Header {
+export class Header implements OnInit {
   private router = inject(Router);
   private authService = inject(Auth);
   private toastr = inject(ToastrService);
@@ -20,6 +20,34 @@ export class Header {
   cartCount = this.cartService.totalItems;
   isDropdownOpen = false;
   isMobileMenuOpen = false;
+  isScrolled = false;
+  userName = signal<string>('Account');
+
+  @HostListener('window:scroll', [])
+  onWindowScroll() {
+    this.isScrolled = window.scrollY > 50;
+  }
+
+  ngOnInit() {
+    this.authService.authStatus$.subscribe((isLoggedIn) => {
+      if (isLoggedIn) {
+        this.fetchProfile();
+      } else {
+        this.userName.set('Account');
+      }
+    });
+  }
+
+  fetchProfile() {
+    this.authService.getProfile().subscribe({
+      next: (profile: any) => {
+        this.userName.set(profile.name);
+      },
+      error: () => {
+        this.userName.set('Account');
+      }
+    });
+  }
 
   toggleMobileMenu() {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;

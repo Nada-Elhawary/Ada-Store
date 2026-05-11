@@ -1,12 +1,13 @@
 .main-footer {
-  background: white;
-  border-top: 1px solid rgba(0,0,0,0.05);
+  background: #1a1a1a;
+  border-top: 1px solid rgba(255,255,255,0.05);
   margin-top: 5rem;
+  color: white;
 }
 
 .footer-brand {
   font-size: 1.5rem;
-  color: var(--primary-color);
+  color: white;
   display: flex;
   align-items: center;
 }
@@ -16,26 +17,26 @@
 }
 
 .footer-links a {
-  color: var(--text-secondary);
+  color: rgba(255, 255, 255, 0.6);
   text-decoration: none;
   transition: var(--transition);
   font-size: 0.95rem;
 }
 
 .footer-links a:hover {
-  color: var(--primary-color);
+  color: white;
   padding-left: 5px;
 }
 
 .social-link {
   width: 36px;
   height: 36px;
-  background: #f8f9fa;
+  background: rgba(255, 255, 255, 0.05);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-primary);
+  color: white;
   text-decoration: none;
   transition: var(--transition);
 }

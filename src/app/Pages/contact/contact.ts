@@ -34,7 +34,7 @@ export class Contact {
 
     // Simulate API call
     setTimeout(() => {
-      this.toastr.success('Your message has been sent successfully. We will get back to you soon!', 'Message Sent');
+      this.toastr.info('Your message has been sent successfully. We will get back to you soon!', 'Message Sent');
       this.contactForm.reset();
       this.isSubmitting = false;
     }, 1500);

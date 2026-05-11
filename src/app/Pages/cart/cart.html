@@ -1,8 +1,8 @@
 <div class="container py-5 slide-up">
-    <div class="d-flex justify-content-between align-items-center mb-5">
-        <h1 class="display-5 fw-bold">Your Shopping Cart</h1>
-        <button class="btn btn-outline-danger rounded-pill px-4" (click)="clearCart()" *ngIf="cartItems().length > 0">
-            <i class="bi bi-trash3 me-2"></i>Clear Cart
+    <div class="cart-header d-flex flex-column flex-md-row justify-content-between align-items-center mb-5 gap-3">
+        <h1 class="display-5 fw-bold mb-0">Your Shopping Cart</h1>
+        <button class="btn btn-outline-danger rounded-pill px-4 py-2" (click)="clearCart()" *ngIf="cartItems().length > 0">
+            <i class="bi bi-trash3 me-2"></i><span class="fw-bold">Clear Cart</span>
         </button>
     </div>
 

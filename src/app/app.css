@@ -34,7 +34,7 @@
 .spinner {
   width: 40px;
   height: 40px;
-  border: 4px solid rgba(102, 126, 234, 0.3);
+  border: 4px solid rgba(0, 0, 0, 0.1);
   border-left: 4px solid var(--primary-color);
   border-radius: 50%;
   animation: spin 1s linear infinite;
@@ -70,7 +70,7 @@
 .success-container {
   text-align: center;
   padding: 2rem;
-  background: linear-gradient(135deg, rgba(67, 233, 123, 0.1), rgba(56, 249, 215, 0.1));
+  background: #f0fdf4;
   border: 1px solid var(--success-color);
   border-radius: var(--border-radius-large);
   margin: 2rem auto;

@@ -48,8 +48,56 @@
   opacity: 0.2;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991.98px) {
+  .order-summary-card {
+    position: static;
+    margin-top: 2rem;
+  }
+}
+
+@media (max-width: 767.98px) {
   .item-title {
+    font-size: 0.95rem;
+  }
+  
+  .cart-item-card {
+    padding: 0.5rem;
+  }
+  
+  .quantity-controls input {
+    max-width: 60px;
+    font-size: 0.8rem;
+  }
+  
+  .item-price {
     font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .cart-item-card .row {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .cart-item-card .col-3,
+  .cart-item-card .col-9,
+  .cart-item-card .col-4 {
+    width: 100% !important;
+  }
+  
+  .item-img-wrapper {
+    max-width: 120px;
+    margin: 0 auto 1rem;
+  }
+  
+  .text-end {
+    text-align: center !important;
+  }
+  
+  .quantity-controls {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0.5rem;
   }
 }

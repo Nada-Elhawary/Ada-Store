@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { BehaviorSubject } from 'rxjs';
 
 @Injectable({
   providedIn: 'root',
@@ -7,6 +8,10 @@ import { Injectable } from '@angular/core';
 export class Auth {
   private TOKEN_KEY = 'user_token';
   private API_URL = 'https://api.escuelajs.co/api/v1';
+  
+  private authStatus = new BehaviorSubject<boolean>(this.isLoggedIn());
+  authStatus$ = this.authStatus.asObservable();
+
   constructor(private http: HttpClient) {}
 
   login(data: { email: string; password: string }) {
@@ -23,6 +28,7 @@ export class Auth {
 
   setToken(token: string): void {
     localStorage.setItem(this.TOKEN_KEY, token);
+    this.authStatus.next(true);
   }
 
   getProfile() {
@@ -37,5 +43,6 @@ export class Auth {
 
   logout(): void {
     localStorage.removeItem(this.TOKEN_KEY);
+    this.authStatus.next(false);
   }
 }

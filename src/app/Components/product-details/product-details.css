@@ -61,10 +61,47 @@
 
 @media (max-width: 991.98px) {
   .product-title {
+    font-size: 2rem;
+    text-align: center;
+  }
+  
+  .product-gallery {
+    min-height: 400px;
+    margin-bottom: 2rem;
+  }
+  
+  .price-section {
+    text-align: center;
+  }
+  
+  .actions-section {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .product-title {
     font-size: 1.75rem;
+  }
+  
+  .main-product-image {
+    max-height: 300px;
   }
   
   .product-gallery {
     min-height: 300px;
+    padding: 1rem;
+  }
+  
+  .description-section p {
+    font-size: 1rem;
+    text-align: center;
+  }
+  
+  .btn-primary {
+    width: 100%;
+    padding: 1rem;
   }
 }
