@@ -62,8 +62,25 @@
                   <i class="bi bi-lock icon"></i>
                   <input type="password" formControlName="password" class="form-control auth-input" placeholder="••••••••">
                 </div>
+                
+                <div class="password-requirements mt-2">
+                  <div class="small d-flex flex-wrap gap-2">
+                    <span [class.text-success]="passwordValue.length >= 8" [class.text-muted]="passwordValue.length < 8">
+                      <i class="bi" [class.bi-check-circle-fill]="passwordValue.length >= 8" [class.bi-circle]="passwordValue.length < 8"></i> 8+ chars
+                    </span>
+                    <span [class.text-success]="passwordHasLetter()" [class.text-muted]="!passwordHasLetter()">
+                      <i class="bi" [class.bi-check-circle-fill]="passwordHasLetter()" [class.bi-circle]="!passwordHasLetter()"></i> Letters
+                    </span>
+                    <span [class.text-success]="passwordHasNumber()" [class.text-muted]="!passwordHasNumber()">
+                      <i class="bi" [class.bi-check-circle-fill]="passwordHasNumber()" [class.bi-circle]="!passwordHasNumber()"></i> Numbers
+                    </span>
+                  </div>
+                </div>
+
                 @if (hasError('password', 'required')) { <div class="error-text mt-1">Password is required</div> }
-                @if (hasError('password', 'pattern')) { <div class="error-text mt-1">Min 8 chars, letters & numbers</div> }
+                @if (hasError('password', 'pattern') && registerForm.get('password')?.touched) { 
+                  <div class="error-text mt-1">Please meet all password requirements</div> 
+                }
               </div>
 
               <div class="col-md-6">
@@ -90,7 +107,7 @@
             </button>
 
             <div class="text-center">
-              <p class="text-secondary small">Already have an account? <a routerLink="/login" class="fw-bold text-primary text-decoration-none">Sign In</a></p>
+              <p class="text-secondary small">Already have an account? <a routerLink="/login" class="fw-bold text-dark text-decoration-none">Sign In</a></p>
             </div>
           </form>
         </div>

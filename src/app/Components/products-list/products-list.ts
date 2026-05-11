@@ -5,6 +5,7 @@ import { IProduct } from '../../Models/iproduct';
 import { ProductService } from '../../services/product-service';
 import { SimpleChanges } from '@angular/core';
 import { map, Observable, of } from 'rxjs';
+import { ViewportService } from '../../services/viewport-service';
 
 @Component({
   selector: 'app-products-list',
@@ -17,6 +18,7 @@ export class ProductsList implements OnInit, OnChanges {
   @Input() selectedCategoryID: number = 0;
 
   private productService = inject(ProductService);
+  private viewportService = inject(ViewportService);
   
   allProducts: IProduct[] = [];
   filteredProducts: IProduct[] = [];
@@ -50,6 +52,11 @@ export class ProductsList implements OnInit, OnChanges {
   ngOnChanges(changes: SimpleChanges): void {
     if (this.allProducts.length > 0) {
       this.applyFilter();
+      
+      // Scroll to top of products when category changes
+      if (changes['selectedCategoryID'] && !changes['selectedCategoryID'].firstChange) {
+        this.viewportService.scrollToElement('productsGrid', 150);
+      }
     }
   }
 
@@ -80,6 +87,7 @@ export class ProductsList implements OnInit, OnChanges {
     if (this.currentPage < this.totalPages) {
       this.currentPage++;
       this.updatePagination();
+      this.viewportService.scrollToElement('productsGrid', 150);
     }
   }
 
@@ -87,6 +95,7 @@ export class ProductsList implements OnInit, OnChanges {
     if (this.currentPage > 1) {
       this.currentPage--;
       this.updatePagination();
+      this.viewportService.scrollToElement('productsGrid', 150);
     }
   }
 
@@ -94,6 +103,7 @@ export class ProductsList implements OnInit, OnChanges {
     if (page >= 1 && page <= this.totalPages) {
       this.currentPage = page;
       this.updatePagination();
+      this.viewportService.scrollToElement('productsGrid', 150);
     }
   }
   

@@ -4,6 +4,7 @@ import { IProduct } from '../../Models/iproduct';
 import { ProductService } from '../../services/product-service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-product-details',
@@ -16,9 +17,11 @@ export class ProductDetails implements OnInit {
   private router = inject(Router);
   private productsService = inject(ProductService);
   private cartService = inject(CartService);
+  private toastr = inject(ToastrService);
 
   product?: IProduct;
   isLoading: boolean = true;
+  isFavorite: boolean = false;
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -44,6 +47,15 @@ export class ProductDetails implements OnInit {
   buyProduct() {
     if (this.product) {
       this.cartService.addToCart(this.product);
+    }
+  }
+
+  toggleFavorite() {
+    this.isFavorite = !this.isFavorite;
+    if (this.isFavorite) {
+      this.toastr.success(`${this.product?.title} added to favorites`, 'Wishlist');
+    } else {
+      this.toastr.info(`${this.product?.title} removed from favorites`, 'Wishlist');
     }
   }
 }

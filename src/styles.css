@@ -37,7 +37,12 @@
   box-sizing: border-box;
 }
 
-html, body {
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
   font-family: 'Outfit', sans-serif;
   background: var(--light-bg);
   color: var(--text-primary);
@@ -46,6 +51,15 @@ html, body {
   padding: 0;
   overflow-x: hidden;
   width: 100%;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.menu-open {
+  overflow: hidden !important;
+  touch-action: none;
+  -webkit-overflow-scrolling: none;
 }
 
 /* Bootstrap Overrides for Dark Theme */

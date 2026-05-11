@@ -44,13 +44,15 @@
                         <p class="text-secondary leading-relaxed">{{ product.description }}</p>
                     </div>
 
-                    <div class="action-section d-flex gap-3">
-                        <button class="btn btn-primary btn-lg flex-grow-1 py-3 rounded-pill shadow-sm" (click)="buyProduct()" [disabled]="product.quantity === 0">
+                    <div class="action-section d-flex gap-5">
+                        <button class="btn btn-primary btn-sm flex-grow-1 py-3 rounded-pill shadow-sm" (click)="buyProduct()" [disabled]="product.quantity === 0">
                             <i class="bi bi-cart-plus me-2"></i>
                             Add to Cart
                         </button>
-                        <button class="btn btn-outline-secondary btn-lg py-3 px-4 rounded-pill">
-                            <i class="bi bi-heart"></i>
+                        <button class="btn btn-outline-dark btn-lg py-3 px-4 rounded-pill favorite-btn" 
+                                (click)="toggleFavorite()" 
+                                [class.active]="isFavorite">
+                            <i class="bi" [class.bi-heart-fill]="isFavorite" [class.bi-heart]="!isFavorite" [class.text-danger]="isFavorite"></i>
                         </button>
                     </div>
                 </div>

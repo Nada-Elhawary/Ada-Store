@@ -1,4 +1,4 @@
-import { Component, ElementRef, HostListener, inject, OnInit, signal, HostBinding } from '@angular/core';
+import { Component, ElementRef, HostListener, inject, OnInit, signal, HostBinding, Renderer2 } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { ToastrService } from 'ngx-toastr';
@@ -16,6 +16,7 @@ export class Header implements OnInit {
   private toastr = inject(ToastrService);
   private cartService = inject(CartService);
   private eRef = inject(ElementRef);
+  private renderer = inject(Renderer2);
 
   cartCount = this.cartService.totalItems;
   isDropdownOpen = false;
@@ -51,10 +52,20 @@ export class Header implements OnInit {
 
   toggleMobileMenu() {
     this.isMobileMenuOpen = !this.isMobileMenuOpen;
+    this.updateBodyScroll();
   }
 
   closeMobileMenu() {
     this.isMobileMenuOpen = false;
+    this.updateBodyScroll();
+  }
+
+  private updateBodyScroll() {
+    if (this.isMobileMenuOpen) {
+      this.renderer.addClass(document.body, 'menu-open');
+    } else {
+      this.renderer.removeClass(document.body, 'menu-open');
+    }
   }
 
   toggleDropdown(event: Event) {
