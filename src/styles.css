@@ -37,13 +37,15 @@
   box-sizing: border-box;
 }
 
-body {
+html, body {
   font-family: 'Outfit', sans-serif;
   background: var(--light-bg);
   color: var(--text-primary);
   line-height: 1.6;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 /* Bootstrap Overrides for Dark Theme */
