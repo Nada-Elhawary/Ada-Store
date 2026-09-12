@@ -1,4 +1,4 @@
-# Platzi Store — Angular E-Commerce Frontend
+# Ada Store — Angular E-Commerce Frontend
 
 A single-page e-commerce application built with Angular 20, integrating the public [Platzi Fake Store API](https://fakeapi.platzi.com) for product data and user authentication.
 
@@ -6,7 +6,7 @@ A single-page e-commerce application built with Angular 20, integrating the publ
 
 ## Overview
 
-Platzi Store is a frontend-only Angular application that demonstrates core SPA concepts including reactive forms, route guards, lazy-loaded components, and JWT-based authentication against a third-party REST API.
+Ada Store is a frontend-only Angular application that demonstrates core SPA concepts including reactive forms, route guards, lazy-loaded components, and JWT-based authentication against a third-party REST API.
 
 Users can register, log in, browse the product catalogue, and search for products by title. Unauthenticated users are redirected to the login page, and already-authenticated users are prevented from accessing the login/register pages.
 
