@@ -1,5 +1,6 @@
 import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
 import { CartService } from '../../services/cart-service';
+import { WishlistService } from '../../services/wishlist-service';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { IProduct } from '../../Models/iproduct';
@@ -16,9 +17,18 @@ export class ProductCard {
   @Output() showDetailsEvent = new EventEmitter<IProduct>();
 
   private cartService = inject(CartService);
+  private wishlistService = inject(WishlistService);
 
   buyProduct(product: IProduct) {
     this.cartService.addToCart(product);
+  }
+
+  toggleWishlist(product: IProduct) {
+    this.wishlistService.toggleWishlist(product);
+  }
+
+  isInWishlist(productId: number): boolean {
+    return this.wishlistService.isInWishlist(productId);
   }
 
   getStockMessage(): string {

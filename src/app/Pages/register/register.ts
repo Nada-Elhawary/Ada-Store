@@ -44,7 +44,7 @@ export class Register {
       password: ['', [
         Validators.required,
         Validators.minLength(8),
-        Validators.pattern(/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z0-9]{8,}$/)
+        Validators.pattern(/^(?=.*[A-Za-z])(?=.*\d).{8,}$/)
       ]],
 
       confirmPassword: ['', Validators.required]

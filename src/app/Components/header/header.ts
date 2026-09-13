@@ -3,6 +3,7 @@ import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Auth } from '../../services/auth';
 import { ToastrService } from 'ngx-toastr';
 import { CartService } from '../../services/cart-service';
+import { WishlistService } from '../../services/wishlist-service';
 
 @Component({
   selector: 'app-header',
@@ -15,10 +16,12 @@ export class Header implements OnInit {
   private authService = inject(Auth);
   private toastr = inject(ToastrService);
   private cartService = inject(CartService);
+  private wishlistService = inject(WishlistService);
   private eRef = inject(ElementRef);
   private renderer = inject(Renderer2);
 
   cartCount = this.cartService.totalItems;
+  wishlistCount = this.wishlistService.totalItems;
   isDropdownOpen = false;
   isMobileMenuOpen = false;
   isScrolled = false;

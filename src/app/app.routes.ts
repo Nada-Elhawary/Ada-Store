@@ -12,6 +12,7 @@ import { guestGuard } from './guards/guest-guard';
 import { Cart } from './Pages/cart/cart';
 import { Profile } from './Pages/profile/profile';
 import { Orders } from './Pages/orders/orders';
+import { Wishlist } from './Pages/wishlist/wishlist';
 
 export const routes: Routes = [
     {
@@ -69,6 +70,12 @@ export const routes: Routes = [
     {
         path: 'orders',
         component: Orders,
+        canActivate: [authGuard]
+    },
+
+    {
+        path: 'wishlist',
+        component: Wishlist,
         canActivate: [authGuard]
     },
 

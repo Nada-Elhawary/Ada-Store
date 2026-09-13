@@ -1,5 +1,6 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CartService } from '../../services/cart-service';
+import { WishlistService } from '../../services/wishlist-service';
 import { IProduct } from '../../Models/iproduct';
 import { ProductService } from '../../services/product-service';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -17,11 +18,11 @@ export class ProductDetails implements OnInit {
   private router = inject(Router);
   private productsService = inject(ProductService);
   private cartService = inject(CartService);
+  private wishlistService = inject(WishlistService);
   private toastr = inject(ToastrService);
 
   product?: IProduct;
   isLoading: boolean = true;
-  isFavorite: boolean = false;
 
   ngOnInit(): void {
     const id = Number(this.route.snapshot.paramMap.get('id'));
@@ -44,6 +45,10 @@ export class ProductDetails implements OnInit {
     }
   }
 
+  get isFavorite(): boolean {
+    return this.product ? this.wishlistService.isInWishlist(this.product.id) : false;
+  }
+
   buyProduct() {
     if (this.product) {
       this.cartService.addToCart(this.product);
@@ -51,11 +56,8 @@ export class ProductDetails implements OnInit {
   }
 
   toggleFavorite() {
-    this.isFavorite = !this.isFavorite;
-    if (this.isFavorite) {
-      this.toastr.success(`${this.product?.title} added to favorites`, 'Wishlist');
-    } else {
-      this.toastr.info(`${this.product?.title} removed from favorites`, 'Wishlist');
+    if (this.product) {
+      this.wishlistService.toggleWishlist(this.product);
     }
   }
 }

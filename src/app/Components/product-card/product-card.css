@@ -60,6 +60,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 0.5rem;
   opacity: 0;
   transition: var(--transition);
   z-index: 1;
@@ -164,4 +165,12 @@
   0% { transform: scale(1); }
   50% { transform: scale(1.05); }
   100% { transform: scale(1); }
+}
+
+.wishlist-btn {
+  transition: var(--transition);
+}
+
+.wishlist-btn:hover {
+  transform: scale(1.1);
 }

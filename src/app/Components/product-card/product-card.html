@@ -8,6 +8,13 @@
             <button class="btn btn-light btn-sm rounded-circle shadow-sm" [routerLink]="['/products', prd.id]" title="Quick View">
                 <i class="bi bi-eye"></i>
             </button>
+            <button class="btn btn-sm rounded-circle shadow-sm wishlist-btn"
+                    [class.btn-danger]="isInWishlist(prd.id)"
+                    [class.btn-light]="!isInWishlist(prd.id)"
+                    (click)="toggleWishlist(prd)"
+                    [title]="isInWishlist(prd.id) ? 'Remove from Wishlist' : 'Add to Wishlist'">
+                <i class="bi" [class.bi-heart-fill]="isInWishlist(prd.id)" [class.bi-heart]="!isInWishlist(prd.id)"></i>
+            </button>
         </div>
     </div>
     
